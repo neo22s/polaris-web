@@ -1,0 +1,30 @@
+---
+import { href } from '../lib/site';
+
+interface Props {
+  lang: 'en' | 'es';
+  groups: Array<{ key: string; label: string; items: Array<{ data: { title: string; slug: string } }> }>;
+  slug: string;
+}
+
+const { lang, groups, slug } = Astro.props;
+const prefix = lang === 'es' ? '/es/docs' : '/docs';
+---
+
+<div class="docs-nav">
+  {groups.map((group) => (
+    <div class="docs-nav__group">
+      <div class="docs-nav__label">{group.label}</div>
+      <div>
+        {group.items.map((entry) => (
+          <a
+            href={href(`${prefix}/${entry.data.slug}/`)}
+            aria-current={entry.data.slug === slug ? 'page' : undefined}
+          >
+            {entry.data.title}
+          </a>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>

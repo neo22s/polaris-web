@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://neo22s.github.io/polaris-web/sitemap-index.xml

@@ -1,0 +1,23 @@
+---
+interface Props {
+  command: string;
+  lang: 'en' | 'es';
+}
+
+const { command, lang } = Astro.props;
+const copy = lang === 'es' ? 'Copiar' : 'Copy';
+const copied = lang === 'es' ? 'Copiado' : 'Copied';
+---
+
+<div class="install">
+  <code>{command}</code>
+  <button
+    class="key key--small"
+    type="button"
+    data-copy={command}
+    data-copy-label={copy}
+    data-copied-label={copied}
+  >
+    {copy}
+  </button>
+</div>

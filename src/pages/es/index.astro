@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Field from '../../components/Field.astro';
+import CopyCommand from '../../components/CopyCommand.astro';
+import { href, homeHref } from '../../lib/site';
+
+const command = 'npx skills add neo22s/polaris -g';
+const title = 'Polaris: Una web que es tuya';
+const description =
+  'Un starter kit PHP para construir una web con IA en tu propio hosting. Seguro por defecto, fácil de actualizar, hasta 4 veces más rápido que Laravel.';
+---
+
+<BaseLayout title={title} description={description} lang="es" altHref={homeHref('en')} currentSlug="home">
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <h1>Una web que es tuya.</h1>
+        <p class="hero__lead">
+          Descríbela. Un agente la construye. El código es tuyo.
+        </p>
+        <div class="hero__actions">
+          <a class="key key--primary" href={href('/es/docs/skill/')}>Instalar el skill</a>
+          <a class="key" href={href('/es/docs/')}>Leer la documentación</a>
+        </div>
+      </div>
+      <div class="hero__field">
+        <Field lang="es" />
+      </div>
+    </div>
+    <div class="container hero__foot">
+      <CopyCommand command={command} lang="es" />
+      <p class="dateline hero__meta"><span>PHP 8.1+</span><span>MySQL</span><span>MIT</span><span>v0.2.6</span></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="what">Lo aburrido, ya resuelto.</h2>
+        <p>
+          Login, seguridad, formularios, subidas, API.
+        </p>
+      </div>
+      <dl class="ledger">
+        <div class="ledger__row">
+          <dt>Tu web, tu hosting</dt>
+          <dd>Una app PHP normal. Tuya.</dd>
+        </div>
+        <div class="ledger__row">
+          <dt>Seguro por defecto</dt>
+          <dd>Magic links, CSRF, SQL preparado, subidas validadas, cabeceras.</dd>
+        </div>
+        <div class="ledger__row ledger__row--signal">
+          <dt>Rápido</dt>
+          <dd>Hasta 4× Laravel. Misma liga que Symfony. <a href={href('/es/docs/benchmark/')}>Ver los números</a>.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+
+  <section class="section" aria-labelledby="skill">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="skill">El agente lee el contrato.</h2>
+        <p>Instálalo una vez. El agente conoce los checks y el deploy.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Instalar</h3><p>Un comando.</p></div>
+        <div class="step"><h3>Leer</h3><p>AGENTS.md.</p></div>
+        <div class="step"><h3>Desplegar</h3><p>Tests primero.</p></div>
+      </div>
+      <p style="margin-block-start: var(--space-md); color: var(--color-ink-2); max-width: 52ch;">
+        Páginas diseñadas: recomienda Hallmark y pregunta antes.
+        <a href={href('/es/docs/skill/')}>Cómo funciona</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="api">
+    <div class="container">
+      <div class="api-panel">
+        <div>
+          <h2 id="api">Una operación, tres superficies.</h2>
+          <p>
+            Una ruta REST, una herramienta MCP y una entrada OpenAPI desde la
+            misma declaración. Un esquema, sin deriva.
+          </p>
+          <p style="margin-block-start: var(--space-md);">
+            <a class="key key--small" href={href('/es/docs/api/')}>Leer la API</a>
+          </p>
+        </div>
+        <div>
+          <pre><code><span class="token">Operation::both</span>(
+    <span class="token">'list'</span>,
+    <span class="token">'List active accounts.'</span>,
+    <span class="token">'GET'</span>,
+    <span class="token">'/api/v1/users'</span>,
+    Pagination::schema(),
+    [],
+    static fn (array $args): array =&gt; [
+        <span class="token">'users'</span> =&gt; $users-&gt;page($args),
+    ],
+)</code></pre>
+          <ul class="api-list">
+            <li><span>REST</span><code>GET /api/v1/users</code></li>
+            <li><span>MCP</span><code>users.list</code></li>
+            <li><span>OpenAPI</span><code>/api/v1/openapi.json</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="performance">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="performance">Rápido en la misma máquina.</h2>
+        <p>
+          Peticiones/s (mediana) a 10 conexiones, mismo stack. Método en el benchmark.
+        </p>
+      </div>
+      <table class="metrics">
+        <thead>
+          <tr>
+            <th scope="col">App</th>
+            <th scope="col">/health</th>
+            <th scope="col">/items</th>
+            <th scope="col">/page</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Polaris</td>
+            <td class="num">334</td>
+            <td class="num">232</td>
+            <td class="num">242</td>
+          </tr>
+          <tr>
+            <td>Laravel</td>
+            <td class="num">151</td>
+            <td class="num">122</td>
+            <td class="num">65</td>
+          </tr>
+          <tr>
+            <td>Symfony</td>
+            <td class="num">333</td>
+            <td class="num">248</td>
+            <td class="num">147</td>
+          </tr>
+          <tr>
+            <td>Slim</td>
+            <td class="num">968</td>
+            <td class="num">521</td>
+            <td class="num">287</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="metrics__note">
+        Host de 3 vCPU, 3 pasadas. Ratios, no absolutos. <a href={href('/es/docs/benchmark/')}>Método</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="docs">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="docs">Lee la documentación.</h2>
+        <p>Instala, aprende, llama a la API y publica.</p>
+      </div>
+      <div class="docs-grid">
+        <a class="doc-card" href={href('/es/docs/install/')}>
+          <h3>Instalar</h3>
+          <p>El skill y la primera ejecución.</p>
+        </a>
+        <a class="doc-card" href={href('/es/docs/api/')}>
+          <h3>API y MCP</h3>
+          <p>Auth, esquemas, paginación, errores.</p>
+        </a>
+        <a class="doc-card" href={href('/es/docs/architecture/')}>
+          <h3>Arquitectura</h3>
+          <p>Kernel, sitio, ciclo de petición.</p>
+        </a>
+        <a class="doc-card" href={href('/es/docs/deploy/')}>
+          <h3>Deploy</h3>
+          <p>Tests, FTP, migraciones, rollback.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

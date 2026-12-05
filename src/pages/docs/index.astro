@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { docsHref, href } from '../../lib/site';
+
+const entries = (await getCollection('docsEn'))
+  .sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { key: 'start', label: 'Start', items: entries.filter((entry) => entry.data.section === 'start') },
+  { key: 'learn', label: 'Learn', items: entries.filter((entry) => entry.data.section === 'learn') },
+  { key: 'operate', label: 'Operate', items: entries.filter((entry) => entry.data.section === 'operate') },
+];
+const title = 'Documentation: Polaris';
+const description = 'Install Polaris, understand the kernel, call the API and deploy it to a shared host.';
+---
+
+<BaseLayout title={title} description={description} lang="en" altHref={docsHref('es')} currentSlug="docs">
+  <div class="container" style="padding-block: var(--space-3xl) var(--space-xl);">
+    <p class="dateline"><span>Docs</span><span>v0.2.6</span></p>
+    <h1>Documentation</h1>
+    <p class="lead" style="margin-block-start: var(--space-sm); color: var(--color-ink-2);">
+      Install it, understand the kernel, call the API, ship it to a shared host.
+      Everything is in English and Spanish.
+    </p>
+  </div>
+
+  {groups.map((group) => (
+    <section class="section" aria-labelledby={group.key}>
+      <div class="container">
+        <div class="section__head">
+          <h2 id={group.key}>{group.label}</h2>
+        </div>
+        <div class="docs-grid">
+          {group.items.map((entry) => (
+            <a class="doc-card" href={docsHref('en', entry.data.slug)}>
+              <h3>{entry.data.title}</h3>
+              <p>{entry.data.description}</p>
+              <span class="doc-card__more">Read</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <div class="container" style="padding-block-end: var(--space-2xl);">
+    <p style="color: var(--color-muted); font-size: var(--text-sm);">
+      Need the source? <a href="https://github.com/neo22s/polaris" rel="noreferrer">github.com/neo22s/polaris</a>.
+      The API is also <a href={href('/docs/api/')}>documented in depth</a>.
+    </p>
+  </div>
+</BaseLayout>

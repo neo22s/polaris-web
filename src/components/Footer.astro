@@ -1,0 +1,93 @@
+---
+import { href } from '../lib/site';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  lang: 'en' | 'es';
+}
+
+const { lang } = Astro.props;
+const t = lang === 'es'
+  ? {
+      tagline: 'Un starter kit PHP para construir webs con IA en tu propio hosting.',
+      product: 'Producto',
+      project: 'Proyecto',
+      learn: 'Aprender',
+      install: 'Instalar',
+      skill: 'Skill para agentes',
+      api: 'API y MCP',
+      benchmark: 'Benchmark',
+      github: 'GitHub',
+      releases: 'Releases',
+      license: 'Licencia',
+      security: 'Seguridad',
+      docs: 'Documentación',
+      architecture: 'Arquitectura',
+      deploy: 'Deploy',
+      hallmak: 'Diseño: Hallmark',
+      rights: 'MIT. El código es tuyo.',
+      version: 'v0.2.6',
+    }
+  : {
+      tagline: 'A PHP starter kit for building websites with AI on your own hosting.',
+      product: 'Product',
+      project: 'Project',
+      learn: 'Learn',
+      install: 'Install',
+      skill: 'Agent skill',
+      api: 'API and MCP',
+      benchmark: 'Benchmark',
+      github: 'GitHub',
+      releases: 'Releases',
+      license: 'License',
+      security: 'Security',
+      docs: 'Documentation',
+      architecture: 'Architecture',
+      deploy: 'Deploy',
+      hallmak: 'Design: Hallmark',
+      rights: 'MIT. The code is yours.',
+      version: 'v0.2.6',
+    };
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <Wordmark />
+        <p>{t.tagline}</p>
+      </div>
+      <div>
+        <h2>{t.product}</h2>
+        <ul>
+          <li><a href={href(lang === 'es' ? '/es/docs/install/' : '/docs/install/')}>{t.install}</a></li>
+          <li><a href={href(lang === 'es' ? '/es/docs/skill/' : '/docs/skill/')}>{t.skill}</a></li>
+          <li><a href={href(lang === 'es' ? '/es/docs/api/' : '/docs/api/')}>{t.api}</a></li>
+          <li><a href={href(lang === 'es' ? '/es/docs/benchmark/' : '/docs/benchmark/')}>{t.benchmark}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{t.project}</h2>
+        <ul>
+          <li><a href="https://github.com/neo22s/polaris" rel="noreferrer">{t.github}</a></li>
+          <li><a href="https://github.com/neo22s/polaris/releases" rel="noreferrer">{t.releases}</a></li>
+          <li><a href="https://github.com/neo22s/polaris/blob/main/LICENSE" rel="noreferrer">{t.license}</a></li>
+          <li><a href="https://github.com/neo22s/polaris/blob/main/SECURITY.md" rel="noreferrer">{t.security}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{t.learn}</h2>
+        <ul>
+          <li><a href={href(lang === 'es' ? '/es/docs/' : '/docs/')}>{t.docs}</a></li>
+          <li><a href={href(lang === 'es' ? '/es/docs/architecture/' : '/docs/architecture/')}>{t.architecture}</a></li>
+          <li><a href={href(lang === 'es' ? '/es/docs/deploy/' : '/docs/deploy/')}>{t.deploy}</a></li>
+          <li><a href="https://www.usehallmark.com/" rel="noreferrer">{t.hallmak}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>{t.rights}</span>
+      <span>{t.version}</span>
+    </div>
+  </div>
+</footer>

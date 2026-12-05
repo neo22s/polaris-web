@@ -1,0 +1,75 @@
+---
+import { href, languageCode } from '../lib/site';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  lang: 'en' | 'es';
+  altHref: string;
+  currentSlug?: string;
+}
+
+const { lang, altHref, currentSlug } = Astro.props;
+const t = lang === 'es'
+  ? {
+      docs: 'Documentación',
+      api: 'API',
+      benchmark: 'Benchmark',
+      github: 'GitHub',
+      install: 'Instalar',
+      menu: 'Menú',
+      switchLabel: 'View this page in English',
+    }
+  : {
+      docs: 'Docs',
+      api: 'API',
+      benchmark: 'Benchmark',
+      github: 'GitHub',
+      install: 'Install',
+      menu: 'Menu',
+      switchLabel: 'Ver esta página en español',
+    };
+
+const docsHref = lang === 'es' ? href('/es/docs/') : href('/docs/');
+const apiHref = lang === 'es' ? href('/es/docs/api/') : href('/docs/api/');
+const benchmarkHref = lang === 'es' ? href('/es/docs/benchmark/') : href('/docs/benchmark/');
+const installHref = lang === 'es' ? href('/es/docs/skill/') : href('/docs/skill/');
+const currentCode = languageCode(lang);
+const docsActive = currentSlug !== undefined && currentSlug !== 'home' && currentSlug !== '404';
+---
+
+<header class="site-head">
+  <div class="container site-head__inner">
+    <Wordmark />
+    <nav class="nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
+      <div class="nav__links">
+        <a href={docsHref} aria-current={docsActive ? 'page' : undefined}>{t.docs}</a>
+        <a href={apiHref} aria-current={currentSlug === 'api' ? 'page' : undefined}>{t.api}</a>
+        <a href={benchmarkHref} aria-current={currentSlug === 'benchmark' ? 'page' : undefined}>{t.benchmark}</a>
+        <a href="https://github.com/neo22s/polaris" rel="noreferrer">{t.github}</a>
+        <a class="key key--primary key--small" href={installHref}>{t.install}</a>
+      </div>
+      <div class="nav__lang">
+        <span aria-current="true">{currentCode}</span>
+        <a href={altHref} hreflang={lang === 'es' ? 'en' : 'es'} aria-label={t.switchLabel}>
+          {languageCode(lang === 'es' ? 'en' : 'es')}
+        </a>
+      </div>
+    </nav>
+    <details class="nav-mobile">
+      <summary class="key key--small">{t.menu}</summary>
+      <div class="nav-mobile__panel">
+        <a href={docsHref}>{t.docs}</a>
+        <a href={apiHref}>{t.api}</a>
+        <a href={benchmarkHref}>{t.benchmark}</a>
+        <a href="https://github.com/neo22s/polaris" rel="noreferrer">{t.github}</a>
+        <a class="key key--primary key--small" href={installHref}>{t.install}</a>
+        <div class="nav__lang" style="border: 0; padding: var(--space-md) 0 0;">
+          <span aria-current="true">{currentCode}</span>
+          <a href={altHref} hreflang={lang === 'es' ? 'en' : 'es'} aria-label={t.switchLabel}>
+            {languageCode(lang === 'es' ? 'en' : 'es')}
+          </a>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>

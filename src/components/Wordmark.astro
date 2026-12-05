@@ -1,0 +1,13 @@
+---
+import { href } from '../lib/site';
+
+interface Props {
+  label?: string;
+}
+
+const { label = 'Polaris home' } = Astro.props;
+---
+
+<a class="wordmark" href={href('/')} aria-label={label}>
+  Polaris<span class="wordmark__dot">.</span>
+</a>

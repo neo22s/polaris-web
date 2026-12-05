@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { docsHref, homeHref } from '../lib/site';
+
+const isEs = Astro.url.pathname.includes('/es/');
+const lang = isEs ? 'es' : 'en';
+const title = isEs ? 'Página no encontrada: Polaris' : 'Page not found: Polaris';
+const description = isEs ? 'Esa página no existe.' : 'That page does not exist.';
+const altHref = isEs ? homeHref('en') : homeHref('es');
+---
+
+<BaseLayout title={title} description={description} lang={lang} altHref={altHref} currentSlug="404" noindex>
+  <div class="container" style="padding-block: var(--space-3xl);">
+    <p class="dateline"><span>404</span><span>Polaris</span></p>
+    <h1>{isEs ? 'Esa página no existe.' : 'That page does not exist.'}</h1>
+    <p class="lead" style="margin-block-start: var(--space-sm); color: var(--color-ink-2);">
+      {isEs
+        ? 'Prueba la documentación o vuelve al principio.'
+        : 'Try the documentation or go back to the start.'}
+    </p>
+    <div class="hero__actions">
+      <a class="key key--primary" href={docsHref(lang)}>
+        {isEs ? 'Leer la documentación' : 'Read the docs'}
+      </a>
+      <a class="key" href={homeHref(lang)}>
+        {isEs ? 'Volver al inicio' : 'Go home'}
+      </a>
+    </div>
+  </div>
+</BaseLayout>

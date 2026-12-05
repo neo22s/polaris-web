@@ -1,0 +1,77 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import DocsNav from '../components/DocsNav.astro';
+import { docsHref } from '../lib/site';
+
+interface DocEntry {
+  data: {
+    title: string;
+    description: string;
+    lang: 'en' | 'es';
+    slug: string;
+    section: string;
+    order: number;
+  };
+}
+
+interface Props {
+  lang: 'en' | 'es';
+  slug: string;
+  title: string;
+  description: string;
+  entries: DocEntry[];
+}
+
+const { lang, slug, title, description, entries } = Astro.props;
+const sorted = [...entries].sort((a, b) => a.data.order - b.data.order);
+const sectionLabels = lang === 'es'
+  ? { start: 'Empezar', learn: 'Entender', operate: 'Operar' }
+  : { start: 'Start', learn: 'Learn', operate: 'Operate' };
+const groups = (['start', 'learn', 'operate'] as const).map((key) => ({
+  key,
+  label: sectionLabels[key],
+  items: sorted.filter((entry) => entry.data.section === key),
+}));
+const index = sorted.findIndex((entry) => entry.data.slug === slug);
+const previous = index > 0 ? sorted[index - 1] : null;
+const next = index >= 0 && index < sorted.length - 1 ? sorted[index + 1] : null;
+const altHref = docsHref(lang === 'en' ? 'es' : 'en', slug);
+const t = lang === 'es'
+  ? { menu: 'Menú de documentación', previous: 'Anterior', next: 'Siguiente' }
+  : { menu: 'Documentation menu', previous: 'Previous', next: 'Next' };
+---
+
+<BaseLayout title={`${title}: Polaris`} description={description} lang={lang} altHref={altHref} currentSlug={slug}>
+  <div class="container docs-shell">
+    <aside class="docs-side" aria-label={t.menu}>
+      <DocsNav lang={lang} groups={groups} slug={slug} />
+    </aside>
+    <details class="docs-mobile">
+      <summary>{t.menu}</summary>
+      <DocsNav lang={lang} groups={groups} slug={slug} />
+    </details>
+    <article class="docs-article">
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      <slot />
+      <nav class="docs-pager" aria-label={t.menu}>
+        <div>
+          {previous && (
+            <a href={docsHref(lang, previous.data.slug)}>
+              <span>{t.previous}</span>
+              {previous.data.title}
+            </a>
+          )}
+        </div>
+        <div>
+          {next && (
+            <a href={docsHref(lang, next.data.slug)}>
+              <span>{t.next}</span>
+              {next.data.title}
+            </a>
+          )}
+        </div>
+      </nav>
+    </article>
+  </div>
+</BaseLayout>
