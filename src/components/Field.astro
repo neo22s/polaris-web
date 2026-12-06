@@ -4,30 +4,21 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const rows = 29;
-const cols = 30;
-const ramp = ' .:-=+*#%@';
-
-const lines = Array.from({ length: rows }, (_, y) => {
-  let line = '';
-  for (let x = 0; x < cols; x++) {
-    // Dense on the left (requests), sparse on the right (responses), with a
-    // deterministic wave so the field reads as traffic rather than noise.
-    const falloff = 1 - x / (cols - 1);
-    const wave = Math.sin(x * 0.52 + y * 0.9) * 0.16 + Math.sin((x - y) * 0.31) * 0.08;
-    const density = Math.min(1, Math.max(0, falloff * 0.82 + wave + 0.08));
-    const index = Math.min(ramp.length - 1, Math.floor(density * ramp.length));
-    const tier = density > 0.7 ? 4 : density > 0.48 ? 3 : density > 0.26 ? 2 : 1;
-    const char = ramp[index] === ' ' ? '&nbsp;' : ramp[index];
-    line += `<span class="g${tier}">${char}</span>`;
-  }
-  return line;
-});
 ---
 
 <figure class="field">
   <figcaption class="field__caption">
-    {lang === 'es' ? 'Peticiones a la izquierda, respuestas a la derecha.' : 'Requests on the left, responses on the right.'}
+    {lang === 'es' ? 'Un comando, luego el gate.' : 'One command, then the gate.'}
   </figcaption>
-  <pre aria-hidden="true" set:html={lines.join('\n')}></pre>
+  <div class="term">
+    <pre><code><span class="prompt">$</span> npx skills add neo22s/polaris -g
+installed polaris
+
+<span class="prompt">$</span> composer check
+<span class="ok">OK (200 tests, 545 assertions)</span>
+
+<span class="prompt">$</span> php bin/deploy.php --upload
+tests passed
+no new migrations</code></pre>
+  </div>
 </figure>
