@@ -204,7 +204,7 @@ html, body {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--gap-columns);
-  align-items: center;
+  align-items: start;
 }
 
 .hero__copy {
