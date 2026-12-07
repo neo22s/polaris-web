@@ -2,6 +2,7 @@
 
 The website and documentation for [Polaris](https://github.com/neo22s/polaris),
 built with Astro and designed with [Hallmark](https://www.usehallmark.com/).
+It targets standard shared hosting: PHP 8.1+, MySQL and FTP.
 
 ## Local
 

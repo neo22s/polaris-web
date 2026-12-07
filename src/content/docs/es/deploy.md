@@ -59,7 +59,9 @@ sitio documenta su propia regla.
 
 - PHP 8.1+ con `pdo_mysql`, `mbstring` y `json`; `gd` e `intl` recomendados.
 - MySQL 5.7+ o MariaDB 10.2+.
-- Apache con `mod_rewrite` (o el snippet de nginx en `docs/DEPLOY.md`).
+- Apache o LiteSpeed con el `.htaccess` incluido (`mod_rewrite`), o nginx con el
+  snippet de `docs/DEPLOY.md`.
+- Una cuenta FTP; no hace falta SSH.
 - `var/`, `uploads/` y el directorio de sesiones escribibles por PHP.
 - HTTPS activo; la cookie de sesión es `Secure` cuando la petición es segura.
 - Una entrada de cron para `bin/cron.php` si el sitio usa tareas de

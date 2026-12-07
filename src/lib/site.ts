@@ -20,7 +20,7 @@ export const switchHref = (lang: 'en' | 'es', slug?: string): string => {
 };
 
 export const languageLabel = (lang: 'en' | 'es'): string =>
-  lang === 'en' ? 'Español' : 'English';
+  lang === 'en' ? 'English' : 'Español';
 
 export const languageCode = (lang: 'en' | 'es'): string =>
-  lang === 'en' ? 'ES' : 'EN';
+  lang === 'en' ? 'EN' : 'ES';

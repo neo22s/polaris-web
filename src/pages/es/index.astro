@@ -7,7 +7,7 @@ import { href, homeHref } from '../../lib/site';
 const command = 'npx skills add neo22s/polaris -g';
 const title = 'Polaris: Una web que es tuya';
 const description =
-  'Un starter kit PHP para construir una web con IA en tu propio hosting. Seguro por defecto, fácil de actualizar, hasta 4 veces más rápido que Laravel.';
+  'Un starter kit PHP para construir una web con IA en hosting compartido estándar. Seguro por defecto, fácil de actualizar, hasta 4 veces más rápido que Laravel.';
 ---
 
 <BaseLayout title={title} description={description} lang="es" altHref={homeHref('en')} currentSlug="home">
@@ -16,14 +16,14 @@ const description =
       <div class="hero__copy">
         <h1>Una web que es tuya.</h1>
         <p class="hero__lead">
-          Descríbela. Un agente la construye. El código es tuyo.
+          Descríbela. Un agente la construye. Corre en tu hosting compartido.
         </p>
         <div class="hero__actions">
           <a class="key key--primary" href={href('/es/docs/skill/')}>Instalar el skill</a>
           <a class="key" href={href('/es/docs/')}>Leer la documentación</a>
         </div>
         <CopyCommand command={command} lang="es" />
-        <p class="dateline hero__meta"><span>PHP 8.1+</span><span>MySQL</span><span>MIT</span><span>v0.2.6</span></p>
+        <p class="dateline hero__meta"><span>PHP 8.1+</span><span>MySQL</span><span>FTP</span><span>MIT</span><span>v0.2.6</span></p>
       </div>
       <div class="hero__field">
         <Field lang="es" />
@@ -39,7 +39,7 @@ const description =
       <dl class="ledger">
         <div class="ledger__row">
           <dt>Tu web, tu hosting</dt>
-          <dd>Una app PHP normal. Tuya.</dd>
+          <dd>Una app PHP normal en tu hosting compartido. Expórtala, muévela, quédatela.</dd>
         </div>
         <div class="ledger__row">
           <dt>Seguro por defecto</dt>

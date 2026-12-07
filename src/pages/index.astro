@@ -7,7 +7,7 @@ import { href, homeHref } from '../lib/site';
 const command = 'npx skills add neo22s/polaris -g';
 const title = 'Polaris: A website you own';
 const description =
-  'A PHP starter kit for building a website with AI on your own hosting. Secure by default, easy to update, up to 4x faster than Laravel.';
+  'A PHP starter kit for building a website with AI on standard shared hosting. Secure by default, easy to update, up to 4x faster than Laravel.';
 ---
 
 <BaseLayout title={title} description={description} lang="en" altHref={homeHref('es')} currentSlug="home">
@@ -16,14 +16,14 @@ const description =
       <div class="hero__copy">
         <h1>A website you own.</h1>
         <p class="hero__lead">
-          Describe it. An agent builds it. You keep the code.
+          Describe it. An agent builds it. It runs on your shared host.
         </p>
         <div class="hero__actions">
           <a class="key key--primary" href={href('/docs/skill/')}>Install the skill</a>
           <a class="key" href={href('/docs/')}>Read the docs</a>
         </div>
         <CopyCommand command={command} lang="en" />
-        <p class="dateline hero__meta"><span>PHP 8.1+</span><span>MySQL</span><span>MIT</span><span>v0.2.6</span></p>
+        <p class="dateline hero__meta"><span>PHP 8.1+</span><span>MySQL</span><span>FTP</span><span>MIT</span><span>v0.2.6</span></p>
       </div>
       <div class="hero__field">
         <Field lang="en" />
@@ -39,7 +39,7 @@ const description =
       <dl class="ledger">
         <div class="ledger__row">
           <dt>Your site, your hosting</dt>
-          <dd>A normal PHP app you keep.</dd>
+          <dd>A normal PHP app on your shared host. Export it, move it, keep it.</dd>
         </div>
         <div class="ledger__row">
           <dt>Secure by default</dt>
