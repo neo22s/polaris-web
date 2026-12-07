@@ -5,18 +5,18 @@ import CopyCommand from '../../components/CopyCommand.astro';
 import { href, homeHref } from '../../lib/site';
 
 const command = 'npx skills add neo22s/polaris -g';
-const title = 'Polaris: Una web que es tuya';
+const title = 'Polaris: Cualquier app que sea tuya';
 const description =
-  'Un starter kit PHP para construir una web con IA en hosting compartido estándar. Seguro por defecto, fácil de actualizar, hasta 4 veces más rápido que Laravel.';
+  'Un starter kit PHP para construir apps web con IA en hosting compartido estándar. Seguro por defecto, fácil de actualizar, hasta 4 veces más rápido que Laravel.';
 ---
 
 <BaseLayout title={title} description={description} lang="es" altHref={homeHref('en')} currentSlug="home">
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__copy">
-        <h1>Una web que es tuya.</h1>
+        <h1>Cualquier app que sepas describir.</h1>
         <p class="hero__lead">
-          Descríbela. Un agente la construye. Corre en tu hosting compartido.
+          Webs, paneles, herramientas internas. El agente la construye. Es tuya.
         </p>
         <div class="hero__actions">
           <a class="key key--primary" href={href('/es/docs/skill/')}>Instalar el skill</a>
@@ -31,28 +31,66 @@ const description =
     </div>
   </section>
 
+  <section class="section" aria-labelledby="built">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="built">Hecho con Polaris.</h2>
+        <p>Dos apps públicas y un panel privado, una base.</p>
+      </div>
+      <div class="cases">
+        <article class="case">
+          <a class="case__shot" href="https://modelpolas.com/" target="_blank" rel="noopener">
+            <img src={href('/shots/modelpolas.webp')} alt="Portada de ModelPolas: una foto en blanco y negro con el titular Keep it real." width="1200" height="767" loading="lazy">
+          </a>
+          <div class="case__body">
+            <h3><a href="https://modelpolas.com/" target="_blank" rel="noopener">ModelPolas</a></h3>
+            <p>
+              Una plataforma en vivo donde las modelos publican sus polaroids y
+              comparten un enlace.
+            </p>
+            <p class="case__meta"><span>En vivo</span><span>Plataforma pública</span><span>Hostinger + FTP</span></p>
+          </div>
+        </article>
+        <article class="case">
+          <a class="case__shot" href="https://kilonot.com/" target="_blank" rel="noopener">
+            <img src={href('/shots/kilonot.webp')} alt="Portada de KiloNot: el titular Forget the notebook, log everything, track everything, junto a dos pantallas de móvil con un entreno." width="1200" height="810" loading="lazy">
+          </a>
+          <div class="case__body">
+            <h3><a href="https://kilonot.com/" target="_blank" rel="noopener">KiloNot</a></h3>
+            <p>
+              Un cuaderno de entreno, comida y cuerpo con registro sin conexión
+              y coach de IA.
+            </p>
+            <p class="case__meta"><span>En vivo</span><span>Web app + PWA</span><span>Solo con invitación</span></p>
+          </div>
+        </article>
+      </div>
+          </div>
+  </section>
+
+
   <section class="section" aria-labelledby="what">
     <div class="container">
       <div class="section__head">
-        <h2 id="what">Lo aburrido, ya resuelto.</h2>
+        <h2 id="what">Una base. Todos tus proyectos.</h2>
+        <p>Cualquier app con formularios y datos.</p>
       </div>
       <dl class="ledger">
         <div class="ledger__row">
-          <dt>Tu web, tu hosting</dt>
-          <dd>Una app PHP normal en tu hosting compartido. Expórtala, muévela, quédatela.</dd>
+          <dt>Reutiliza, no reescribas</dt>
+          <dd>Login, CSRF, subidas, admin, API, deploy.</dd>
         </div>
         <div class="ledger__row">
-          <dt>Seguro por defecto</dt>
-          <dd>Magic links, CSRF, SQL preparado, subidas validadas, cabeceras.</dd>
+          <dt>No solo webs</dt>
+          <dd>Portales, paneles, herramientas internas, reservas, SaaS.</dd>
         </div>
-        <div class="ledger__row ledger__row--signal">
-          <dt>Rápido</dt>
-          <dd><a href={href('/es/docs/benchmark/')}>Hasta 4× Laravel</a>. Misma liga que Symfony.</dd>
+        <div class="ledger__row">
+          <dt>Pocas dependencias</dt>
+          <dd>Slim, Twig y PDO. Sin ORM, Node ni Docker. PHP 8.1+ y MySQL, 5 €.</dd>
         </div>
       </dl>
     </div>
   </section>
-
 
   <section class="section" aria-labelledby="skill">
     <div class="container">
@@ -65,8 +103,10 @@ const description =
         <div class="step"><h3>Leer</h3><p>AGENTS.md.</p></div>
         <div class="step"><h3>Desplegar</h3><p>Tests primero.</p></div>
       </div>
-      <p style="margin-block-start: var(--space-md); color: var(--color-ink-2); max-width: 52ch;">
-        Hallmark pregunta antes. <a href={href('/es/docs/skill/')}>Cómo</a>.
+      <p style="margin-block-start: var(--space-md); color: var(--color-ink-2); max-width: 62ch;">
+        AGENTS.md fija las reglas: capas, CSRF, SQL preparado, subidas validadas y
+        <code>composer check</code>. Mismos patrones, menos tokens. MIT, una carpeta,
+        tuya. Hallmark pregunta antes. <a href={href('/es/docs/skill/')}>Cómo</a>.
       </p>
     </div>
   </section>

@@ -12,7 +12,11 @@ compartido estándar con PHP 8.1+, MySQL y FTP (sin SSH), un dominio (opcional
 para empezar) y un agente de IA que pueda leer ficheros: OpenCode, Claude Code,
 Cursor o similar.
 
-No necesitas escribir PHP. Sí necesitas saber describir la web y responder a las
+Polaris no es solo para webs. La misma base sirve para paneles, portales de
+clientes, herramientas internas y SaaS: cualquier cosa con formularios, usuarios
+y datos.
+
+No necesitas escribir PHP. Sí necesitas saber describir la app y responder a las
 preguntas del agente.
 
 ## El camino rápido: instala el skill

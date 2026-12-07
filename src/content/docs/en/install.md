@@ -12,7 +12,10 @@ hosting account with PHP 8.1+, MySQL and FTP (no SSH needed), a domain
 (optional to start), and an AI agent that can read files: OpenCode, Claude Code,
 Cursor or similar.
 
-You do not need to write PHP. You do need to be able to describe the site and
+Polaris is not only for websites. The same base runs dashboards, client portals,
+internal tools and SaaS: anything with forms, users and data.
+
+You do not need to write PHP. You do need to be able to describe the app and
 answer the agent's questions.
 
 ## The fast path: install the skill

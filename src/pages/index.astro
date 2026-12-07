@@ -5,18 +5,18 @@ import CopyCommand from '../components/CopyCommand.astro';
 import { href, homeHref } from '../lib/site';
 
 const command = 'npx skills add neo22s/polaris -g';
-const title = 'Polaris: A website you own';
+const title = 'Polaris: Any app you own';
 const description =
-  'A PHP starter kit for building a website with AI on standard shared hosting. Secure by default, easy to update, up to 4x faster than Laravel.';
+  'A PHP starter kit for building web apps with AI on standard shared hosting. Secure by default, easy to update, up to 4x faster than Laravel.';
 ---
 
 <BaseLayout title={title} description={description} lang="en" altHref={homeHref('es')} currentSlug="home">
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__copy">
-        <h1>A website you own.</h1>
+        <h1>Any app you can describe.</h1>
         <p class="hero__lead">
-          Describe it. An agent builds it. It runs on your shared host.
+          Websites, dashboards, internal tools. The agent builds it. You keep it.
         </p>
         <div class="hero__actions">
           <a class="key key--primary" href={href('/docs/skill/')}>Install the skill</a>
@@ -31,28 +31,64 @@ const description =
     </div>
   </section>
 
+  <section class="section" aria-labelledby="built">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="built">Built with Polaris.</h2>
+        <p>Two public apps and a private dashboard, one base.</p>
+      </div>
+      <div class="cases">
+        <article class="case">
+          <a class="case__shot" href="https://modelpolas.com/" target="_blank" rel="noopener">
+            <img src={href('/shots/modelpolas.webp')} alt="ModelPolas home page: a black and white photo with the headline Keep it real." width="1200" height="767" loading="lazy">
+          </a>
+          <div class="case__body">
+            <h3><a href="https://modelpolas.com/" target="_blank" rel="noopener">ModelPolas</a></h3>
+            <p>
+              A live platform where models publish Polaroid sets and share one link.
+            </p>
+            <p class="case__meta"><span>Live</span><span>Public platform</span><span>Hostinger + FTP</span></p>
+          </div>
+        </article>
+        <article class="case">
+          <a class="case__shot" href="https://kilonot.com/" target="_blank" rel="noopener">
+            <img src={href('/shots/kilonot.webp')} alt="KiloNot home page: the headline Forget the notebook, log everything, track everything, next to two phone screens with a workout." width="1200" height="810" loading="lazy">
+          </a>
+          <div class="case__body">
+            <h3><a href="https://kilonot.com/" target="_blank" rel="noopener">KiloNot</a></h3>
+            <p>
+              A training, food and body tracker with offline sets and an AI coach.
+            </p>
+            <p class="case__meta"><span>Live</span><span>Web app + PWA</span><span>Invite only</span></p>
+          </div>
+        </article>
+      </div>
+          </div>
+  </section>
+
+
   <section class="section" aria-labelledby="what">
     <div class="container">
       <div class="section__head">
-        <h2 id="what">The boring parts, already solved.</h2>
+        <h2 id="what">One base. Every project.</h2>
+        <p>Any app with forms and data.</p>
       </div>
       <dl class="ledger">
         <div class="ledger__row">
-          <dt>Your site, your hosting</dt>
-          <dd>A normal PHP app on your shared host. Export it, move it, keep it.</dd>
+          <dt>Reuse, not rebuild</dt>
+          <dd>Login, CSRF, uploads, admin, API, deploy.</dd>
         </div>
         <div class="ledger__row">
-          <dt>Secure by default</dt>
-          <dd>Magic-link login, CSRF, prepared SQL, validated uploads, headers.</dd>
+          <dt>Not just websites</dt>
+          <dd>Portals, dashboards, internal tools, booking, SaaS.</dd>
         </div>
-        <div class="ledger__row ledger__row--signal">
-          <dt>Fast</dt>
-          <dd><a href={href('/docs/benchmark/')}>Up to 4× Laravel</a>. Same league as Symfony.</dd>
+        <div class="ledger__row">
+          <dt>Few dependencies, cheap to run</dt>
+          <dd>Slim, Twig, PDO. No ORM, Node or Docker. PHP 8.1+ and MySQL, €5.</dd>
         </div>
       </dl>
     </div>
   </section>
-
 
   <section class="section" aria-labelledby="skill">
     <div class="container">
@@ -65,8 +101,10 @@ const description =
         <div class="step"><h3>Read</h3><p>AGENTS.md.</p></div>
         <div class="step"><h3>Deploy</h3><p>Tests first.</p></div>
       </div>
-      <p style="margin-block-start: var(--space-md); color: var(--color-ink-2); max-width: 52ch;">
-        Hallmark asks first. <a href={href('/docs/skill/')}>How</a>.
+      <p style="margin-block-start: var(--space-md); color: var(--color-ink-2); max-width: 62ch;">
+        AGENTS.md sets the rules: layers, CSRF, prepared SQL, validated uploads,
+        <code>composer check</code>. Same patterns, fewer tokens. MIT, one folder,
+        yours. Hallmark asks first. <a href={href('/docs/skill/')}>How</a>.
       </p>
     </div>
   </section>
