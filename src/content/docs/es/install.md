@@ -7,10 +7,10 @@ section: start
 order: 1
 ---
 
-Polaris es un starter kit para PHP 8.1+. Necesitas tres cosas: un hosting
-compartido estándar con PHP 8.1+, MySQL y FTP (sin SSH), un dominio (opcional
-para empezar) y un agente de IA que pueda leer ficheros: OpenCode, Claude Code,
-Cursor o similar.
+Polaris es un starter kit para PHP 8.1+. Necesitas tres cosas: cualquier
+hosting con PHP 8.1+, MySQL y FTP (sin SSH; basta un plan compartido de 5 €), un
+dominio (opcional para empezar) y un agente de IA que pueda leer ficheros:
+OpenCode, Claude Code, Cursor o similar.
 
 Polaris no es solo para webs. La misma base sirve para paneles, portales de
 clientes, herramientas internas y SaaS: cualquier cosa con formularios, usuarios

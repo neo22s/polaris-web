@@ -244,6 +244,26 @@ html, body {
   margin-block: var(--space-sm) 0;
 }
 
+.hero__host {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin-block-start: var(--space-md);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-md);
+}
+
+.hero__host::before {
+  content: "";
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
 .hero__lead {
   margin-block-start: var(--space-lg);
   max-width: 44ch;
