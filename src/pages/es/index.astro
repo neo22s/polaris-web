@@ -7,7 +7,7 @@ import { href, homeHref } from '../../lib/site';
 const command = 'npx skills add neo22s/polaris -g';
 const title = 'Polaris: Cualquier app que sea tuya';
 const description =
-  'Un starter kit PHP para construir apps web con IA en hosting compartido estándar. Seguro por defecto, fácil de actualizar, hasta 4 veces más rápido que Laravel.';
+  'Un starter kit PHP para construir apps web con IA en cualquier hosting con PHP 8.1+. Código limpio, tests y documentación por defecto, hasta 4 veces más rápido que Laravel.';
 ---
 
 <BaseLayout title={title} description={description} lang="es" altHref={homeHref('en')} currentSlug="home">
@@ -93,21 +93,31 @@ const description =
     </div>
   </section>
 
-  <section class="section" aria-labelledby="skill">
+  <section class="section" aria-labelledby="quality">
     <div class="container">
       <div class="section__head">
-        <h2 id="skill">El agente lee el contrato.</h2>
-        <p>Instálalo una vez. El agente conoce los checks.</p>
+        <h2 id="quality">Buenas prácticas, por defecto.</h2>
+        <p>Código limpio, tests y documentación. Los estándares de un equipo senior.</p>
       </div>
       <div class="steps">
-        <div class="step"><h3>Instalar</h3><p>Un comando.</p></div>
-        <div class="step"><h3>Leer</h3><p>AGENTS.md.</p></div>
-        <div class="step"><h3>Desplegar</h3><p>Tests primero.</p></div>
+        <div class="step">
+          <h3>Código limpio</h3>
+          <p>PHP 8.1+ tipado, PSR-12, DRY, controladores finos y sin SQL en las vistas.</p>
+        </div>
+        <div class="step">
+          <h3>Con tests</h3>
+          <p>200 tests, PHPStan nivel 6 y lint. <code>composer check</code> es el gate.</p>
+        </div>
+        <div class="step">
+          <h3>Documentado</h3>
+          <p>AGENTS.md, convenciones, recetas y arquitectura en el repo.</p>
+        </div>
       </div>
-      <p style="margin-block-start: var(--space-md); color: var(--color-ink-2); max-width: 62ch;">
-        AGENTS.md fija las reglas: capas, CSRF, SQL preparado, subidas validadas y
-        <code>composer check</code>. Mismos patrones, menos tokens. MIT, una carpeta,
-        tuya. Hallmark pregunta antes. <a href={href('/es/docs/skill/')}>Cómo</a>.
+      <p style="margin-block-start: var(--space-md); color: var(--color-ink-2); max-width: 68ch;">
+        No necesitas escribir PHP. Describe la app y responde al agente; las reglas
+        y los tests mantienen el resultado profesional y fácil de mantener. Mismos
+        patrones, menos tokens. MIT, una carpeta, tuya. Hallmark pregunta antes.
+        <a href={href('/es/docs/skill/')}>Cómo</a>.
       </p>
     </div>
   </section>

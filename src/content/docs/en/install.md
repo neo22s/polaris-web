@@ -16,7 +16,9 @@ Polaris is not only for websites. The same base runs dashboards, client portals,
 internal tools and SaaS: anything with forms, users and data.
 
 You do not need to write PHP. You do need to be able to describe the app and
-answer the agent's questions.
+answer the agent's questions. The agent follows the standards a senior team
+would use — clean code, DRY, tests and documentation — and `composer check`
+keeps it honest.
 
 ## The fast path: install the skill
 
@@ -27,7 +29,7 @@ command:
 npx skills add neo22s/polaris -g
 ```
 
-Then ask the agent to build the site. It follows `AGENTS.md`, shows a plan
+Then ask the agent to build the app. It follows `AGENTS.md`, shows a plan
 before writing code, runs `composer check` after each block and tells you how to
 deploy. The [agent skill page](../skill/) explains what it does and how the
 Hallmark handoff works.

@@ -20,6 +20,13 @@ a file with the same name does not override a kernel class. To change behaviour
 you use an extension point, override a config value or copy a template. That is
 why an upgrade is "replace a directory", not "resolve forty conflicts".
 
+## Standards
+
+Typed PHP 8.1+ with `declare(strict_types=1)`, PSR-12, DRY and the four layers
+below. Lint, PHPStan level 6 and PHPUnit are part of `composer check`; the
+conventions, recipes and `AGENTS.md` document the rules. A change is done when
+`composer check` passes.
+
 ## The request lifecycle
 
 Every request boots the same way:

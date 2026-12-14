@@ -17,7 +17,8 @@ clientes, herramientas internas y SaaS: cualquier cosa con formularios, usuarios
 y datos.
 
 No necesitas escribir PHP. Sí necesitas saber describir la app y responder a las
-preguntas del agente.
+preguntas del agente. El agente sigue los estándares de un equipo senior —código
+limpio, DRY, tests y documentación— y `composer check` lo mantiene honesto.
 
 ## El camino rápido: instala el skill
 
@@ -28,7 +29,7 @@ comando:
 npx skills add neo22s/polaris -g
 ```
 
-Después pídele al agente que construya la web. Sigue `AGENTS.md`, enseña un plan
+Después pídele al agente que construya la app. Sigue `AGENTS.md`, enseña un plan
 antes de escribir código, pasa `composer check` después de cada bloque y te dice
 cómo desplegar. La [página del skill](../skill/) explica qué hace y cómo
 funciona el handoff a Hallmark.

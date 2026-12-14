@@ -7,7 +7,7 @@ import { href, homeHref } from '../lib/site';
 const command = 'npx skills add neo22s/polaris -g';
 const title = 'Polaris: Any app you own';
 const description =
-  'A PHP starter kit for building web apps with AI on standard shared hosting. Secure by default, easy to update, up to 4x faster than Laravel.';
+  'A PHP starter kit for building web apps with AI on any PHP 8.1+ hosting. Clean code, tests and docs by default, up to 4x faster than Laravel.';
 ---
 
 <BaseLayout title={title} description={description} lang="en" altHref={homeHref('es')} currentSlug="home">
@@ -91,21 +91,31 @@ const description =
     </div>
   </section>
 
-  <section class="section" aria-labelledby="skill">
+  <section class="section" aria-labelledby="quality">
     <div class="container">
       <div class="section__head">
-        <h2 id="skill">The agent reads the contract.</h2>
-        <p>Install once. The agent knows the checks.</p>
+        <h2 id="quality">Best practices, by default.</h2>
+        <p>Clean code, tests and docs. The standards a senior team would use.</p>
       </div>
       <div class="steps">
-        <div class="step"><h3>Install</h3><p>One command.</p></div>
-        <div class="step"><h3>Read</h3><p>AGENTS.md.</p></div>
-        <div class="step"><h3>Deploy</h3><p>Tests first.</p></div>
+        <div class="step">
+          <h3>Clean code</h3>
+          <p>Typed PHP 8.1+, PSR-12, DRY, thin controllers and no SQL in views.</p>
+        </div>
+        <div class="step">
+          <h3>Tested</h3>
+          <p>200 tests, PHPStan level 6 and lint. <code>composer check</code> is the gate.</p>
+        </div>
+        <div class="step">
+          <h3>Documented</h3>
+          <p>AGENTS.md, conventions, recipes and architecture docs in the repo.</p>
+        </div>
       </div>
-      <p style="margin-block-start: var(--space-md); color: var(--color-ink-2); max-width: 62ch;">
-        AGENTS.md sets the rules: layers, CSRF, prepared SQL, validated uploads,
-        <code>composer check</code>. Same patterns, fewer tokens. MIT, one folder,
-        yours. Hallmark asks first. <a href={href('/docs/skill/')}>How</a>.
+      <p style="margin-block-start: var(--space-md); color: var(--color-ink-2); max-width: 68ch;">
+        You do not need to write PHP. Describe the app and answer the agent; the
+        rules and the tests keep the result professional and maintainable. Same
+        patterns, fewer tokens. MIT, one folder, yours. Hallmark asks first.
+        <a href={href('/docs/skill/')}>How</a>.
       </p>
     </div>
   </section>

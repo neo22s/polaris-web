@@ -21,6 +21,13 @@ comportamiento usas un punto de extensión, sobrescribes un valor de configuraci
 o copias una plantilla. Por eso actualizar es "reemplazar un directorio", no
 "resolver cuarenta conflictos".
 
+## Estándares
+
+PHP 8.1+ tipado con `declare(strict_types=1)`, PSR-12, DRY y las cuatro capas de
+abajo. Lint, PHPStan nivel 6 y PHPUnit forman parte de `composer check`; las
+convenciones, recetas y `AGENTS.md` documentan las reglas. Un cambio está hecho
+cuando `composer check` pasa.
+
 ## El ciclo de petición
 
 Cada petición arranca igual:
